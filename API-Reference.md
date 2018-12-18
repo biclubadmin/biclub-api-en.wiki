@@ -264,53 +264,53 @@ Symbol Rules： base coin + valuation coin For example: btc-usdt, bz-usdt, eth-u
  }
  ```
  
- ### K线API
+ ### K-line API
  
- API接口请求地址
+ API interface request address
  
- 例：
+ For example：
  
  ```
  https://api.biclub.com/api/market/history/kline?symbol=btc-usdt&period=30&size=3
  ```
  
- #### GET /market/history 获取交易对K线信息
+ #### GET /market/history to acquire k-line of trading pair 
  
-  请求参数:
+  Request parameter:
  
- | 参数名称    | 是否必须  | 类型  | 描述    | 默认值   | 取值范围  |
+ | Name    | Required  | Type  | Description    | Default   | Value Range  |
  | ------- | ----- | ------ | ----- | ----- | ----  |
- | symbol    | true  | string | 交易对   |    | btc-usdt, bz-usdt, eth-usdt ...|
- | period    | true  | string | 时间颗粒   |    | 1,15,30,60,D,2D,3D,W,3W,M,6M|
- | size    | true  | int | 数量   |  150  | |
+ | symbol    | true  | string | Trading Pair   |    | btc-usdt, bz-usdt, eth-usdt ...|
+ | period    | true  | string | Time   |    | 1,15,30,60,D,2D,3D,W,3W,M,6M|
+ | size    | true  | int | Amount   |  150  | |
  
-  响应数据:
+  Response Data:
  
- | 参数名称   | 是否必须 | 数据类型   | 描述     | 取值范围     |
+ | Name   | Required | Type   | Description     | Value Range     |
  | ---------- | ---- | ------- | ------- | ------  |
- | success    | true | boolean |     | true 或者 false |
- | returnCode | true | string  | 响应返回码 如：200     |      |
- | returnMsg  | true | string  | 响应返回信息     |    |
- | data       | true | object  | 响应数据 |    |
+ | success    | true | boolean |     | true or false |
+ | returnCode | true | string  | Return Response Code Example：200     |      |
+ | returnMsg  | true | string  | Return Response Message     |    |
+ | data       | true | object  | Response Data |    |
  
- data 说明:
+ data description:
  
  ```
    "data": {
         "klineList": [
             {
-                "timestamp": 交易时间,
-                "close": 收盘价,
-                "open": 开盘价,
-                "high": 最高价格,
-                "low": 最低价格,
-                "vol": 交易量
+                "timestamp": time of trading,
+                "close": close price,
+                "open": open price,
+                "high": highest price,
+                "low": lowest price,
+                "vol": volume
             }
    }
  ```
  
  
- 请求响应示例
+ Request Response Example
  
  ```
  /* GET /market/history/kline?symbol=btc-usdt&period=30&size=3 */
@@ -350,58 +350,59 @@ Symbol Rules： base coin + valuation coin For example: btc-usdt, bz-usdt, eth-u
    }
  }
  ```
- # 交易类接口
+ # Trading Interface
  
  
  #### 
 ``` 
-访问根路径：https://api.biclub.com/api/trade
-symbol规则： 基础币种+计价币种。如btc-usdt, bz-usdt, eth-usdt 以此类推
-异常错误码：50004：请求超时 50005：请求频繁
+Access root path：https://api.biclub.com/api/trade
+Symbol rules： base coin + valuation coin. Example: btc-usdt, bz-usdt, eth-usdt etc.
+Error Code：50004：Request Timed Out 50005：Too many requests
+Frequency limit：4 requests at most per second
 ```
 
  
- ### 委托下单API
+ ### Commission Order API
  
- API接口请求地址
+ API interface request address
  
- 例：
+ Example：
  
  ```
  https://api.biclub.com/api/trade/order/orders/place
  ```
  
- #### POST /trade/order/orders/place 下单操作
+ #### POST /trade/order/orders/place to commit order
  
-  请求参数:
+  Request parameter:
  
- | 参数名称    | 是否必须  | 类型  | 描述    | 默认值   | 取值范围  |
+ | Name    | Required  | Type  | Description    | Default   | Value Range  |
  | ------- | ----- | ------ | ----- | ----- | ----  |
- | number    | true  | string | 委托数量   |    | |
- | orderType    | true  | string | 委托类型   |    |buy-limit:现价买入,sell-limit:限价卖出，buy-market：市价买入，sell-market：市价卖出 |
- | price    | true  | string | 委托价格   |    | |
- | symbol    | true  | string | 交易对   |    | btc-usdt, bz-usdt, eth-usdt ...|
+ | number    | true  | string | Commission amount   |    | |
+ | orderType    | true  | string | Commission type   |    |buy-limit:buy with limited price,sell-limit:sell with limited price，buy-market：buy with market price，sell-market：sell with market price |
+ | price    | true  | string | Commission price   |    | |
+ | symbol    | true  | string | Trading pair   |    | btc-usdt, bz-usdt, eth-usdt ...|
  | accessKey    | true  | string | accessKey   |    | |
- | timestamp    | true  | string | 时间戳   |    | |
- | sign    | true  | string | 数字签名   |    | |
+ | timestamp    | true  | string | timestamp   |    | |
+ | sign    | true  | string | Digital signature   |    | |
  
-  响应数据:
+  Responsed data:
  
- | 参数名称   | 是否必须 | 数据类型   | 描述     | 取值范围     |
+ | Name   | Required | Type   | Description     | Value Range     |
  | ---------- | ---- | ------- | ------- | ------  |
- | success    | true | boolean |     | true 或者 false |
- | returnCode | true | string  | 响应返回码 如：200     |      |
- | returnMsg  | true | string  | 响应返回信息     |    |
- | data       | true | object  | 响应数据 |    |
+ | success    | true | boolean |     | true or false |
+ | returnCode | true | string  | Return Response Code Example：200     |      |
+ | returnMsg  | true | string  | Return Response Message     |    |
+ | data       | true | object  | Response Data |    |
  
- data 说明:
+ data description:
  
  ```
-   "data": 订单ID
+   "data": order ID
  ```
  
  
- 请求示例
+ Request example:
  
  ```
  /* POST /trade/order/orders/place */
@@ -416,7 +417,7 @@ symbol规则： 基础币种+计价币种。如btc-usdt, bz-usdt, eth-usdt 以�
  }
  ```
  
- 响应示例
+ Response example:
  
  ```
  /* POST /trade/order/orders/place */
@@ -428,45 +429,45 @@ symbol规则： 基础币种+计价币种。如btc-usdt, bz-usdt, eth-usdt 以�
  }
  ```
  
- ### 取消委托订单API
+ ### Cancel Order Commission API
  
- API接口请求地址
+ API interface request address
  
- 例：
+ Example：
  
  ```
  https://api.biclub.com/api/trade/order/orders/cancel
  ```
  
- #### POST /trade/order/orders/cancel 取消订单操作
+ #### POST /trade/order/orders/cancel to cancel order commission
  
-  请求参数:
+  Request parameter:
  
- | 参数名称    | 是否必须  | 类型  | 描述    | 默认值   | 取值范围  |
+ | Name    | Required  | Type  | Description    | Default   | Value Range  |
  | ------- | ----- | ------ | ----- | ----- | ----  |
- | orderId    | true  | string | 委托订单号   |    | 委托下单返回的订单号 |
- | symbol    | true  | string | 交易对   |    | btc-usdt, bz-usdt, eth-usdt ...|
+ | orderId    | true  | string | Order ID   |    | Order ID responsed |
+ | symbol    | true  | string | Trading pair   |    | btc-usdt, bz-usdt, eth-usdt ...|
  | accessKey    | true  | string | accessKey   |    | |
- | timestamp    | true  | string | 时间戳   |    | |
- | sign    | true  | string | 数字签名   |    | |
+ | timestamp    | true  | string | Timestamp   |    | |
+ | sign    | true  | string | Digital signature   |    | |
  
-  响应数据:
+  Responsed data:
  
- | 参数名称   | 是否必须 | 数据类型   | 描述     | 取值范围     |
+ | Name   | Required | Type   | Description     | Value Range     |
  | ---------- | ---- | ------- | ------- | ------  |
- | success    | true | boolean |     | true 或者 false |
- | returnCode | true | string  | 响应返回码 如：200     |      |
- | returnMsg  | true | string  | 响应返回信息     |    |
- | data       | true | object  | 响应数据 |    |
+ | success    | true | boolean |     | true or false |
+ | returnCode | true | string  | Return Response Code Example：200     |      |
+ | returnMsg  | true | string  | Return Response Message     |    |
+ | data       | true | object  | Response Data |    |
  
- data 说明:
+ data description:
  
  ```
-   "data": 操作结果
+   "data": results of operation
  ```
  
  
- 请求示例
+ Request example
  
  ```
  /* POST /trade/order/orders/cancel */
@@ -479,7 +480,7 @@ symbol规则： 基础币种+计价币种。如btc-usdt, bz-usdt, eth-usdt 以�
  }
  ```
  
- 响应示例
+ Response example:
  
  ```
  /* POST /trade/order/orders/cancel */
@@ -491,45 +492,45 @@ symbol规则： 基础币种+计价币种。如btc-usdt, bz-usdt, eth-usdt 以�
  }
  ```
  
-  ### 批量取消委托订单API
+  ### Batch Cancel Order Commission API
  
- API接口请求地址
+ API interface request address
  
- 例：
+ Example：
  
  ```
  https://api.biclub.com/api/trade/order/orders/batchcancel
  ```
  
- #### POST /trade/order/orders/batchcancel 批量取消订单操作
+ #### POST /trade/order/orders/batchcancel to batched cancel order commissions
  
-  请求参数:
+  Request parameter:
  
- | 参数名称    | 是否必须  | 类型  | 描述    | 默认值   | 取值范围  |
+ | Name    | Required  | Type  | Description    | Default   | Value Range  |
  | ------- | ----- | ------ | ----- | ----- | ----  |
- | orderIdList    | true  | list | 委托订单号   |    | 委托下单返回的订单号最多50条 |
- | symbol    | true  | string | 交易对   |    | btc-usdt, bz-usdt, eth-usdt ...|
+ | orderIdList    | true  | list | Order ID   |    | Order ID responsed, 50 at most |
+ | symbol    | true  | string | Trading pair   |    | btc-usdt, bz-usdt, eth-usdt ...|
  | accessKey    | true  | string | accessKey   |    | |
- | timestamp    | true  | string | 时间戳   |    | |
- | sign    | true  | string | 数字签名   |    | |
+ | timestamp    | true  | string | Timestamp   |    | |
+ | sign    | true  | string | Digital signature   |    | |
  
-  响应数据:
+  Response data:
  
- | 参数名称   | 是否必须 | 数据类型   | 描述     | 取值范围     |
+ | Name   | Required | Type   | Description     | Value Range     |
  | ---------- | ---- | ------- | ------- | ------  |
- | success    | true | boolean |     | true 或者 false |
- | returnCode | true | string  | 响应返回码 如：200     |      |
- | returnMsg  | true | string  | 响应返回信息     |    |
- | data       | true | object  | 响应数据 |    |
+ | success    | true | boolean |     | true or false |
+ | returnCode | true | string  | Return Response Code Example：200     |      |
+ | returnMsg  | true | string  | Return Response Message     |    |
+ | data       | true | object  | Response Data |    |
  
- data 说明:
+ data description:
  
  ```
-   "data": 操作结果
+   "data": result of operation
  ```
  
  
- 请求示例
+ Request example
  
  ```
  /* POST /trade/order/orders/batchcancel */
@@ -542,7 +543,7 @@ symbol规则： 基础币种+计价币种。如btc-usdt, bz-usdt, eth-usdt 以�
  }
  ```
  
- 响应示例
+ Response request
  
  ```
  /* POST /trade/order/orders/batchcancel */
@@ -555,59 +556,59 @@ symbol规则： 基础币种+计价币种。如btc-usdt, bz-usdt, eth-usdt 以�
  ```
  
  
- ### 查询指定委托单API
+ ### Search Specific Committed Order API
  
- API接口请求地址
+ API inerface request address
  
- 例：
+ Example：
  
  ```
  https://api.biclub.com/api/trade/order/orders/consign
  ```
  
- #### POST /trade/order/orders/consign 获取指定委托单
+ #### POST /trade/order/orders/consign to acquire specific committed order
  
-  请求参数:
+  Request parameter:
  
- | 参数名称    | 是否必须  | 类型  | 描述    | 默认值   | 取值范围  |
+ | Name    | Required  | Type  | Description    | Default   | Value Range  |
  | ------- | ----- | ------ | ----- | ----- | ----  |
- | orderId    | true  | string | 委托订单号   |    | 委托下单返回的订单号 |
- | symbol    | true  | string | 交易对   |    | btc-usdt, bz-usdt, eth-usdt ...|
+ | orderId    | true  | string | Order ID   |    | Order ID responsed |
+ | symbol    | true  | string | Trading pair   |    | btc-usdt, bz-usdt, eth-usdt ...|
  | accessKey    | true  | string | accessKey   |    | |
- | timestamp    | true  | string | 时间戳   |    | |
- | sign    | true  | string | 数字签名   |    | |
+ | timestamp    | true  | string | Timestamp   |    | |
+ | sign    | true  | string | Digital signature   |    | |
  
-  响应数据:
+  Response Data:
  
- | 参数名称   | 是否必须 | 数据类型   | 描述     | 取值范围     |
+ | Name   | Required | Type   | Description     | Value Range     |
  | ---------- | ---- | ------- | ------- | ------  |
- | success    | true | boolean |     | true 或者 false |
- | returnCode | true | string  | 响应返回码 如：200     |      |
- | returnMsg  | true | string  | 响应返回信息     |    |
- | data       | true | object  | 响应数据 |    |
+ | success    | true | boolean |     | true or false |
+ | returnCode | true | string  | Return Response Code Example：200     |      |
+ | returnMsg  | true | string  | Return Response Message     |    |
+ | data       | true | object  | Response Data |    |
  
- data 说明:
+ data description:
  
  ```
    "data": 
      {
-       "orderId": 委托订单号,
-       "datetime": 委托时间,
-       "symbol": 交易对,
-       "direct": 交易方向，0：买 1：卖,
-       "price": 委托价格,
-       "amount": 委托数量,
-       "allBalance": 委托总额,
-       "doneAmount": 已成交数量,
-       "noAmount": 未成交数量,
-       "donePrice": 成交均价,
-       "status": 状态：0:挂单、1:部分成交、2:部分成交撤销、3:已撤销、4:全部成交,
-       "orderType": 委托类型：限价买：buy-limit,限价卖:sell-limit,市价买:buy-market,市价卖:sell-market
+       "orderId": order ID,
+       "datetime": time of commission,
+       "symbol": trading pair,
+       "direct": Trading direction，0：buy 1:sell,
+       "price": commission price,
+       "amount": commission amount,
+       "allBalance": total commission balance,
+       "doneAmount": fulfilled amount,
+       "noAmount": unfulfilled amount,
+       "donePrice": average fulfilled price,
+       "status": status：0:unfulfilled、1:part-fulfilled、2:part-fulfilled, canceled、3:canceled、4:fulfilled,
+       "orderType": commission type：buy with limited price：buy-limit,sell with limited price: sell-limit, buy with market price: buy-market, sell with market price: sell-market
      }
  ```
  
  
- 请求示例
+ Request example:
  
  ```
  /* POST /trade/order/orders/consign */
@@ -620,7 +621,7 @@ symbol规则： 基础币种+计价币种。如btc-usdt, bz-usdt, eth-usdt 以�
  }
  ```
  
- 响应示例
+ Response example: 
  
  ```
  /* POST /trade/order/orders/consign */
@@ -645,61 +646,61 @@ symbol规则： 基础币种+计价币种。如btc-usdt, bz-usdt, eth-usdt 以�
  }
  ```
  
- ### 查询委托单列表API
+ ### Check Commission Order List API
  
- API接口请求地址
+ API interface request address:
  
- 例：
+ Example：
  
  ```
  https://api.biclub.com/api/trade/order/orders/consigns
  ```
  
- #### POST /trade/order/orders/consigns 获取委托单列表
+ #### POST /trade/order/orders/consigns to acquire commission order list
  
-  请求参数:
+  Request parameter:
  
- | 参数名称    | 是否必须  | 类型  | 描述    | 默认值   | 取值范围  |
+ | Name    | Required  | Type  | Description    | Default   | Value Range  |
  | ------- | ----- | ------ | ----- | ----- | ----  |
- | symbol    | true  | string | 交易对   |    | btc-usdt, bz-usdt, eth-usdt ...|
- | direct    | true  | string | 方向   |    | 全部（非0、1）、0买入、1卖出 |
- | status    | true  | string | 订单状态   |    | 0:挂单、1:部分成交、2:部分成交撤销、3:已撤销、4:全部成交 |
- | size    | true  | int | 数量   |    |  |
+ | symbol    | true  | string | Trading pair   |    | btc-usdt, bz-usdt, eth-usdt ...|
+ | direct    | true  | string | Direction   |    | all（non 0、1）、0 buy、1 sell |
+ | status    | true  | string | Order status   |    | 0:unfulfilled、1:part-fulfilled、2:part-fulfilled, canceled、3:canceled、4:fulfilled |
+ | size    | true  | int | Amount   |    |  |
  | accessKey    | true  | string | accessKey   |    | |
- | timestamp    | true  | string | 时间戳   |    | |
- | sign    | true  | string | 数字签名   |    | |
+ | timestamp    | true  | string | Timestamp   |    | |
+ | sign    | true  | string | Digital signature   |    | |
  
-  响应数据:
+  Response data:
  
- | 参数名称   | 是否必须 | 数据类型   | 描述     | 取值范围     |
+ | Name   | Required | Type   | Description     | Value Range     |
  | ---------- | ---- | ------- | ------- | ------  |
- | success    | true | boolean |     | true 或者 false |
- | returnCode | true | string  | 响应返回码 如：200     |      |
- | returnMsg  | true | string  | 响应返回信息     |    |
- | data       | true | object  | 响应数据 |    |
+ | success    | true | boolean |     | true or false |
+ | returnCode | true | string  | Return Response Code Example：200     |      |
+ | returnMsg  | true | string  | Return Response Message     |    |
+ | data       | true | object  | Response Data |    |
  
- data 说明:
+ data description:
  
  ```
    "data": 
      {
-       "orderId": 委托订单号,
-       "datetime": 委托时间,
-       "symbol": 交易对,
-       "direct": 交易方向，0：买 1：卖,
-       "price": 委托价格,
-       "amount": 委托数量,
-       "allBalance": 委托总额,
-       "doneAmount": 已成交数量,
-       "noAmount": 未成交数量,
-       "donePrice": 成交均价,
-       "status": 状态：0:挂单、1:部分成交、2:部分成交撤销、3:已撤销、4:全部成交,
-       "orderType": 委托类型：限价买：buy-limit,限价卖:sell-limit,市价买:buy-market,市价卖:sell-market
+       "orderId": order ID,
+       "datetime": time of commission,
+       "symbol": trading pair,
+       "direct": Trading direction，0：buy 1:sell,
+       "price": commission price,
+       "amount": commission amount,
+       "allBalance": total commission balance,
+       "doneAmount": fulfilled amount,
+       "noAmount": unfulfilled amount,
+       "donePrice": average fulfilled price,
+       "status": status：0:unfulfilled、1:part-fulfilled、2:part-fulfilled, canceled、3:canceled、4:fulfilled
+       "orderType": commission type：buy with limited price：buy-limit,sell with limited price: sell-limit, buy with market price: buy-market, sell with market price: sell-market
      }
  ```
  
  
- 请求示例
+ Request example:
  
  ```
  /* POST /trade/order/orders/consigns */
@@ -714,7 +715,7 @@ symbol规则： 基础币种+计价币种。如btc-usdt, bz-usdt, eth-usdt 以�
  }
  ```
  
- 响应示例
+ Response example: 
  
  ```
  /* POST /trade/order/orders/consigns */
@@ -740,52 +741,52 @@ symbol规则： 基础币种+计价币种。如btc-usdt, bz-usdt, eth-usdt 以�
  }
  ```
  
- ### 查询账户资产列表API
+ ### Check Account Asset List API
  
- API接口请求地址
+ API interface request address
  
- 例：
+ example：
  
  ```
  https://api.biclub.com/api/trade/account/balance/list
  ```
  
- #### POST /trade/account/balance/list 获取账户资产列表
+ #### POST /trade/account/balance/list to acquire account asset list
  
-  请求参数:
+  Request parameter:
  
- | 参数名称    | 是否必须  | 类型  | 描述    | 默认值   | 取值范围  |
+ | Name    | Required  | Type  | Description    | Default   | Value Range  |
  | ------- | ----- | ------ | ----- | ----- | ----  |
- | coinType    | true  | string | 币种（传空为查询所有币种资产）   |    |  |
+ | coinType    | true  | string | coin（send null to check all asset）   |    |  |
  | accessKey    | true  | string | accessKey   |    | |
- | timestamp    | true  | string | 时间戳   |    | |
- | sign    | true  | string | 数字签名   |    | |
+ | timestamp    | true  | string | Timestamp   |    | |
+ | sign    | true  | string | Digital signature   |    | |
  
-  响应数据:
+  Responsed data
  
- | 参数名称   | 是否必须 | 数据类型   | 描述     | 取值范围     |
+ | Name   | Required | Type   | Description     | Value Range     |
  | ---------- | ---- | ------- | ------- | ------  |
- | success    | true | boolean |     | true 或者 false |
- | returnCode | true | string  | 响应返回码 如：200     |      |
- | returnMsg  | true | string  | 响应返回信息     |    |
- | data       | true | object  | 响应数据 |    |
+ | success    | true | boolean |     | true or false |
+ | returnCode | true | string  | Return Response Code Example：200     |      |
+ | returnMsg  | true | string  | Return Response Message     |    |
+ | data       | true | object  | Response Data |    |
  
- data 说明:
+ data description:
  
  ```
    "data": 
      {
-       "coinType": 币种,
-       "totalAmount": 总资产,
-       "available": 可用资产数量,
-       "frozen": 冻结数量,
-       "depositFlag": 是否可充值,
-       "withdrawFlag": 是否可提现
+       "coinType": coin type,
+       "totalAmount": total balance,
+       "available": available balance,
+       "frozen": frozen balance,
+       "depositFlag": if deposit available,
+       "withdrawFlag": if withdrawal available
      }
  ```
  
  
- 请求示例
+ Request example
  
  ```
  /* POST /trade/account/balance/list */
@@ -797,7 +798,7 @@ symbol规则： 基础币种+计价币种。如btc-usdt, bz-usdt, eth-usdt 以�
  }
  ```
  
- 响应示例
+ Responsed example:
  
  ```
  /* POST /trade/account/balance/list */
@@ -819,49 +820,49 @@ symbol规则： 基础币种+计价币种。如btc-usdt, bz-usdt, eth-usdt 以�
  }
  ```
  
- ### 查询充值地址API
+ ### Check Deposit Address API
  
- API接口请求地址
+ API interface request address:
  
- 例：
+ example：
  
  ```
  https://api.biclub.com/api/trade/account/deposit/address
  ```
  
- #### POST /trade/account/deposit/address 获取充值地址
+ #### POST /trade/account/deposit/address to acquire deposit address
  
-  请求参数:
+  Request parameter:
  
- | 参数名称    | 是否必须  | 类型  | 描述    | 默认值   | 取值范围  |
+ | Name    | Required  | Type  | Description    | Default   | Value Range  |
  | ------- | ----- | ------ | ----- | ----- | ----  |
- | coinTypes    | true  | string | 币种列表   |    |btc,usdt,eth,ltc  |
+ | coinTypes    | true  | string | Coin list   |    |btc,usdt,eth,ltc  |
  | accessKey    | true  | string | accessKey   |    | |
- | timestamp    | true  | string | 时间戳   |    | |
- | sign    | true  | string | 数字签名   |    | |
+ | timestamp    | true  | string | Timestamp   |    | |
+ | sign    | true  | string | Digital signature   |    | |
  
-  响应数据:
+  Responsed data:
  
- | 参数名称   | 是否必须 | 数据类型   | 描述     | 取值范围     |
+ | Name   | Required | Type   | Description     | Value Range     |
  | ---------- | ---- | ------- | ------- | ------  |
- | success    | true | boolean |     | true 或者 false |
- | returnCode | true | string  | 响应返回码 如：200     |      |
- | returnMsg  | true | string  | 响应返回信息     |    |
- | data       | true | object  | 响应数据 |    |
+ | success    | true | boolean |     | true or false |
+ | returnCode | true | string  | Return Response Code Example：200     |      |
+ | returnMsg  | true | string  | Return Response Message     |    |
+ | data       | true | object  | Response Data |    |
  
- data 说明:
+ data description:
  
  ```
    "data": 
      {
-       "coinType": 币种,
-       "address": 充币地址,
-       "tag": 充币标志（XRP币充值时需要）
+       "coinType": coin type,
+       "address": deposit address,
+       "tag": deposit tag（required when deposit XRP）
      }
  ```
  
  
- 请求示例
+ Request example:
  
  ```
  /* POST /trade/account/deposit/address */
@@ -873,7 +874,7 @@ symbol规则： 基础币种+计价币种。如btc-usdt, bz-usdt, eth-usdt 以�
  }
  ```
  
- 响应示例
+ Responsed example:
  
  ```
  /* POST /trade/account/deposit/address */
