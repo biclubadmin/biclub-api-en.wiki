@@ -19,6 +19,7 @@ Request Parameter:
 | Name  | Required |Type  |Description |Default|Value Ranges|
 |-------|----------|------|------------|-------|------------|
 |symbol |    true  |string|Trading Pair|       |btc-usdt, bz-usdt,eth-usdt...|
+
 Response Data:
 
 |Name	|Required	|Type	|Description	|Value Range|
