@@ -22,11 +22,13 @@ Request Parameter:
 
 Response Data:
 
-|Name	|Required	|Type	|Description	|Value Range|
-|-----|-----|-----|-----|----|
-|success|	true	|boolean		|True or false|
-|returnCode|	true	|string	|Return Response Code For example: 200|	|returnMsg	|true	|string	|Return Response Information|
-|data	|true	|object	|Response Information| 
+|Name	   |Required|Type   |Description|Value Range|
+|----------|--------|-------|-----------|----|
+|success   |true    |boolean|           |True or false|
+|returnCode|true    |string |Return Response Code For example: 200||
+|returnMsg |true    |string |Return Response Information||
+|data      |true    |object |Response Information||
+
 data Description:
 ```
   "data": {
