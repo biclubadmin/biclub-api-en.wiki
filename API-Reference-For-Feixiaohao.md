@@ -1,14 +1,33 @@
+# API Reference For Feixiaohao
 
+#### 
+``` 
 Access root path：https://api.biclub.com/api/v2
 symbol Rules： base coin + valuation coin. For example: btc-usdt, bz-usdt, eth-usdt etc.
-API
+```
+### API
 API interface request address:
 For example:
+```
 https://api.biclub.com/api/v2/market/tickers?symbol=bz-usdt
-GET /market/tickers  to acquire 24-hour data of trading volume in market
+```
+
+#### GET /market/tickers  to acquire 24-hour data of trading volume in market
+
 Request Parameter:
-Name	Required	Type	Description	Default	Value Rangesymbol	true	string	Trading Pair		btc-usdt, bz-usdt, eth-usdt ...Response Data:
-Name	Required	Type	Description	Value Rangesuccess	true	boolean		True or falsereturnCode	true	string	Return Response Code For example: 200	returnMsg	true	string	Return Response Information 	data	true	object	Response Information 	data Description:
+
+| Name  | Required |Type |Description|Default|Value Ranges|
+|-------|---------|--------|----------|----------|----------|-----------|
+|symbol |	true  |string|	Trading Pair|	|	btc-usdt, bz-usdt,eth-usdt...|
+Response Data:
+
+|Name	|Required	|Type	|Description	|Value Range|
+|-----|-----|-----|-----|----|
+|success|	true	|boolean		|True or false|
+|returnCode|	true	|string	|Return Response Code For example: 200|	|returnMsg	|true	|string	|Return Response Information|
+|data	|true	|object	|Response Information| 
+data Description:
+```
   "data": {
     "id": message id,
     "time": statistics time
@@ -21,7 +40,9 @@ Name	Required	Type	Description	Value Rangesuccess	true	boolean		True or falseret
     "count": cumulative number of transactions within 24 hours
     "vol": transaction volume within 24 hours – sum (price of each transaction * turnover of this transaction) 
   }
+```
 Example of Request Response:
+```
 /* GET /market/tickers?symbol=bz-usdt */
 {
   "success": true,
@@ -48,3 +69,4 @@ Example of Request Response:
   "returnMsg": "交易对不存在",
   "data": null
 }
+```
