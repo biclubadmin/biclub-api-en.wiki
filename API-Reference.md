@@ -87,7 +87,7 @@ Symbol Rules： base coin + valuation coin For example: btc-usdt, bz-usdt, eth-u
  
  | Name   | Required | Type   | Description     | Value Range     |
  | ---------- | ---- | ------- | ------- | ------  |
- | success    | true | boolean |     | true 或者 false |
+ | success    | true | boolean |     | true or false |
  | returnCode | true | string  | Return Response Code Example：200     |      |
  | returnMsg  | true | string  | Return Response Message     |    |
  | data       | true | object  | Response Data |    |
