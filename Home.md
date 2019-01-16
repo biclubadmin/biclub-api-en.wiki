@@ -1,6 +1,6 @@
 
 #### Official Website:www.biclub.io
-If  you  need  to  apply  an  API  key,  please  login  website  and  operate  in  Account  Center  -  API  Management
+If you need to apply an API key,please login website and operate in Account Center-API Management
 
 ## REST Markets,Trading API
 * [REST API Introduction](https://github.com/biclubadmin/biclub-api-en/wiki/REST_introduction)
